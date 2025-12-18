@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Movies - Netflix</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="user-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">NETFLIX</h1>
+            <div class="nav-links">
+                <a href="user.html" id="homeLink">Home</a>
+                <a href="#" id="myListLink">My List</a>
+                <a href="#" id="logoutBtn">Logout</a>
+            </div>
+            <div class="user-profile">
+                <span id="userName">User</span>
+                <img src="https://via.placeholder.com/40" alt="Profile">
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="heroSection">
+            <div class="hero-content">
+                <h1 id="heroTitle">Featured Movie</h1>
+                <p id="heroDescription">Discover amazing movies</p>
+                <div class="hero-buttons">
+                    <button class="btn-play">▶ Play</button>
+                    <button class="btn-info">ℹ More Info</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Movies Grid -->
+        <section class="movies-section" id="allMoviesSection">
+            <h2>All Movies</h2>
+            <div id="moviesGrid" class="movies-grid">
+                <!-- Movies will be loaded here -->
+            </div>
+        </section>
+
+        <!-- My List Section -->
+        <section class="movies-section" id="myListSection" style="display: none;">
+            <h2>My List</h2>
+            <div id="myListGrid" class="movies-grid">
+                <!-- User's saved movies will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Movie Modal -->
+    <div id="movieModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <img id="modalPoster" src="" alt="Movie Poster">
+                <div class="modal-details">
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalGenre"></p>
+                    <p id="modalYear"></p>
+                    <p id="modalDescription"></p>
+                    <div class="rating-section">
+                        <h3>Rate this movie:</h3>
+                        <div class="stars" id="starRating">
+                            <span class="star" data-rating="1">★</span>
+                            <span class="star" data-rating="2">★</span>
+                            <span class="star" data-rating="3">★</span>
+                            <span class="star" data-rating="4">★</span>
+                            <span class="star" data-rating="5">★</span>
+                        </div>
+                        <p id="ratingMessage"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/user.js"></script>
+</body>
+</html>

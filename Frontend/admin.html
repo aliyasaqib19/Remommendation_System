@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Netflix</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">NETFLIX <span class="admin-badge">ADMIN</span></h1>
+            <div class="nav-links">
+                <a href="admin.html">Dashboard</a>
+                <a href="#" id="logoutBtn">Logout</a>
+            </div>
+            <div class="user-profile">
+                <span id="adminName">Admin</span>
+                <img src="https://via.placeholder.com/40" alt="Profile">
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="admin-content">
+        <div class="admin-header">
+            <h1>Manage Movies</h1>
+            <button class="btn-primary" id="addMovieBtn">+ Add New Movie</button>
+        </div>
+
+        <!-- Movies Table -->
+        <div class="movies-table-container">
+            <table class="movies-table">
+                <thead>
+                    <tr>
+                        <th>Poster</th>
+                        <th>Title</th>
+                        <th>Genre</th>
+                        <th>Year</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="moviesTableBody">
+                    <!-- Movies will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Add/Edit Movie Modal -->
+    <div id="movieFormModal" class="modal">
+        <div class="modal-content modal-form">
+            <span class="close">&times;</span>
+            <h2 id="formTitle">Add New Movie</h2>
+            <form id="movieForm">
+                <div class="form-group">
+                    <label for="title">Title *</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="genre">Genre *</label>
+                    <input type="text" id="genre" name="genre" required>
+                </div>
+                <div class="form-group">
+                    <label for="year">Year *</label>
+                    <input type="number" id="year" name="year" required min="1900" max="2025">
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="poster">Poster URL</label>
+                    <input type="url" id="poster" name="poster" placeholder="https://... or leave blank to upload">
+                </div>
+                <div class="form-group">
+                    <label for="posterFile">Or Upload Poster Image</label>
+                    <input type="file" id="posterFile" name="posterFile" accept="image/*">
+                    <div id="imagePreview"></div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary" id="submitBtn">Add Movie</button>
+                    <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content modal-small">
+            <h3>Delete Movie</h3>
+            <p>Are you sure you want to delete this movie?</p>
+            <div class="form-actions">
+                <button class="btn-danger" id="confirmDeleteBtn">Delete</button>
+                <button class="btn-secondary" id="cancelDeleteBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
